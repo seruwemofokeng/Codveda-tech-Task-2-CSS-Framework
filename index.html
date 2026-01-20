@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevHustle - Pricing & Portal</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        codveda: {
+                            green: '#006d33',  // Brand Primary
+                            light: '#e6f4ea',  // Brand Light Accent
+                            dark: '#0a2e18',   // Brand Dark Accent
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Smooth fade transition for switching views */
+        .fade-in {
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans text-gray-800">
+
+    <nav class="bg-white shadow-sm fixed w-full z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="showPricing()">
+                    <span class="text-2xl font-bold text-codveda-green tracking-tight">DevHustle</span>
+                </div>
+                
+                <div class="flex space-x-8 items-center">
+                    <button onclick="showPricing()" class="text-gray-600 hover:text-codveda-green font-medium transition">Pricing</button>
+                    <button onclick="showLogin()" class="bg-codveda-green text-white px-5 py-2 rounded-md hover:bg-green-800 transition shadow-sm">
+                        Login
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-16">
+
+        <div id="view-pricing" class="fade-in block">
+            
+            <div class="bg-codveda-dark pt-20 pb-24 text-center px-4">
+                <h2 class="text-codveda-green font-bold tracking-wide uppercase text-sm mb-2">Pricing Plans</h2>
+                <h1 class="text-3xl md:text-5xl font-bold text-white mb-6">Choose the right plan</h1>
+                <p class="text-gray-400 text-lg max-w-xl mx-auto">
+                    Unlock your full potential with our tailored IT solutions.
+                </p>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-16 pb-20">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    
+                    <div class="bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-200">
+                        <div class="p-8">
+                            <h3 class="text-xl font-semibold text-gray-900">Starter</h3>
+                            <div class="mt-6 flex items-baseline">
+                                <span class="text-5xl font-extrabold text-gray-900">R150</span>
+                                <span class="ml-1 text-xl font-medium text-gray-500">/mo</span>
+                            </div>
+                            <button onclick="showLogin()" class="mt-8 block w-full bg-codveda-light text-codveda-green border border-codveda-green font-bold py-3 rounded-lg hover:bg-green-100 transition">
+                                Get Started
+                            </button>
+                        </div>
+                        <div class="px-8 pb-8 bg-gray-50">
+                            <ul class="space-y-4 pt-4">
+                                <li class="flex items-start"><span class="text-codveda-green mr-2">✓</span> Basic Web Dev</li>
+                                <li class="flex items-start"><span class="text-codveda-green mr-2">✓</span> Mobile Responsive</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl shadow-2xl overflow-hidden border-2 border-codveda-green transform md:-translate-y-4 relative z-10">
+                        <div class="bg-codveda-green text-white text-center text-xs font-bold uppercase py-2">Most Popular</div>
+                        <div class="p-8">
+                            <h3 class="text-xl font-semibold text-gray-900">Professional</h3>
+                            <div class="mt-6 flex items-baseline">
+                                <span class="text-5xl font-extrabold text-gray-900">R250</span>
+                                <span class="ml-1 text-xl font-medium text-gray-500">/mo</span>
+                            </div>
+                            <button onclick="showLogin()" class="mt-8 block w-full bg-codveda-green text-white font-bold py-3 rounded-lg hover:bg-green-800 transition shadow-lg">
+                                Get Started
+                            </button>
+                        </div>
+                        <div class="px-8 pb-8 bg-gray-50">
+                            <ul class="space-y-4 pt-4">
+                                <li class="flex items-start"><span class="text-codveda-green mr-2">✓</span> <b>Everything in Starter</b></li>
+                                <li class="flex items-start"><span class="text-codveda-green mr-2">✓</span> App Development </li>
+                                <li class="flex items-start"><span class="text-codveda-green mr-2">✓</span> Digital Marketing</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-200">
+                        <div class="p-8">
+                            <h3 class="text-xl font-semibold text-gray-900">Enterprise</h3>
+                            <div class="mt-6 flex items-baseline">
+                                <span class="text-5xl font-extrabold text-gray-900">R500</span>
+                                <span class="ml-1 text-xl font-medium text-gray-500">/mo</span>
+                            </div>
+                            <button class="mt-8 block w-full bg-codveda-light text-codveda-green border border-codveda-green font-bold py-3 rounded-lg hover:bg-green-100 transition">
+                                Contact Sales
+                            </button>
+                        </div>
+                        <div class="px-8 pb-8 bg-gray-50">
+                            <ul class="space-y-4 pt-4">
+                                <li class="flex items-start"><span class="text-codveda-green mr-2">✓</span> Backend API</li>
+                                <li class="flex items-start"><span class="text-codveda-green mr-2">✓</span>Coursera Certificates</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-login" class="hidden h-[calc(100vh-4rem)]">
+            <div class="flex h-full">
+                
+                <div class="hidden lg:flex lg:w-1/2 bg-codveda-green relative items-center justify-center">
+                    <div class="absolute inset-0 bg-gradient-to-br from-codveda-green to-codveda-dark opacity-90"></div>
+                    <div class="relative z-10 text-white px-12 text-center">
+                        <h1 class="text-4xl font-bold mb-6">Welcome Back</h1>
+                       
+                        <button onclick="showPricing()" class="border border-white text-white px-6 py-2 rounded-full hover:bg-white hover:text-codveda-green transition">
+                            View Pricing Plans
+                        </button>
+                    </div>
+                </div>
+
+                <div class="w-full lg:w-1/2 flex items-center justify-center bg-white px-8">
+                    <div class="w-full max-w-md space-y-8 fade-in">
+                        <div class="text-center lg:text-left">
+                            <h2 class="text-3xl font-bold text-gray-900">Sign in</h2>
+                            <p class="mt-2 text-gray-600">Access your DevHustle dashboard</p>
+                        </div>
+                        <form class="mt-8 space-y-6" onsubmit="event.preventDefault(); alert('Login simulated!');">
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700">Email address</label>
+                                    <input type="email" required class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-codveda-green focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700">Password</label>
+                                    <input type="password" required class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-codveda-green focus:outline-none">
+                                </div>
+                            </div>
+                            <button type="submit" class="w-full py-3 px-4 text-white bg-codveda-green rounded-lg hover:bg-green-800 transition font-bold shadow-lg">
+                                Sign In
+                            </button>
+                        </form>
+                        <div class="text-center">
+                            <button onclick="showPricing()" class="text-sm text-codveda-green hover:underline">
+                                Don't have an account? View Plans
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // Simple logic to toggle between the two views
+        const pricingView = document.getElementById('view-pricing');
+        const loginView = document.getElementById('view-login');
+
+        function showLogin() {
+            pricingView.classList.add('hidden');
+            pricingView.classList.remove('block');
+            
+            loginView.classList.remove('hidden');
+            loginView.classList.add('block', 'fade-in');
+            
+            // Optional: Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        function showPricing() {
+            loginView.classList.add('hidden');
+            loginView.classList.remove('block');
+            
+            pricingView.classList.remove('hidden');
+            pricingView.classList.add('block', 'fade-in');
+
+            // Optional: Scroll to top
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
